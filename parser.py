@@ -1,7 +1,8 @@
 import argparse
+import random
 
 class Config:
-    def __init__(self, dimension, representation, population_size, uniform_crossover, cross_prob, mut_prob, num_generations, debug):
+    def __init__(self, dimension, representation, population_size, uniform_crossover, cross_prob, mut_prob, num_generations, random_seed, debug):
         self.dimension = dimension
         self.representation = representation
         self.population_size = population_size
@@ -10,6 +11,7 @@ class Config:
         self.mut_prob = mut_prob
         self.num_generations = num_generations
         self.crossover_method = self.determine_crossover_method()
+        self.random_seed = random_seed
         self.debug = debug
 
     def determine_crossover_method(self):
@@ -30,6 +32,7 @@ class Config:
             'cross_prob': self.cross_prob,
             'mut_prob': self.mut_prob,
             'num_generations': self.num_generations,
+            'random_seed': self.random_seed
         }
         
         print('-' * 44)
@@ -56,8 +59,9 @@ def parse_arguments():
     parser.add_argument('-c', '--pc', type=float, default=0.9, help='Probability for the crossover (default: 0.9)')
     parser.add_argument('-m', '--pm', type=float, default=0.1, help='Probability for the mutation (default: 0.1)')
     parser.add_argument('-g', '--generations', type=int, default=500, help='Max number of generations to terminate (default: 500)')
+    parser.add_argument('-s', '--random_seed', type=int, default=random.randint(0, 2**32 - 1), help='Random seed (default: 42)')
     parser.add_argument('-d', '--debug', action='store_true', help='Turn on debug prints (default: false)')
 
     args = parser.parse_args()
     
-    return Config(dimension=args.dimension, representation=args.representation, population_size=args.population_size, uniform_crossover=args.uniform_crossover, cross_prob=args.pc, mut_prob=args.pm, num_generations=args.generations, debug=args.debug)
+    return Config(dimension=args.dimension, representation=args.representation, population_size=args.population_size, uniform_crossover=args.uniform_crossover, cross_prob=args.pc, mut_prob=args.pm, num_generations=args.generations, random_seed = args.random_seed, debug=args.debug)
